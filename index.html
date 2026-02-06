@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moonlight-TV</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Moonlight-TV 🌙</h1>
+
+        <div class="inicio" id="inicio">Inicio</div>
+        
+
+        <div class="dropdown">
+            <div class="generos" id="generos">Generos</div>
+            <div class="dropdown-content">
+                <ul>
+                <li id="genre" data-genre="Action">Acción</li>
+                <li id="genre" data-genre="Comedy">Comedia</li>
+                <li id="genre" data-genre="Drama">Drama</li>
+                <li id="genre" data-genre="Science-Fiction">Ciencia Ficción</li>
+                <li id="genre" data-genre="Horror">Terror</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="searchContainer">
+            <input type="text" id="showSearch" placeholder="🔍  Buscar Show "/>
+            <button id="searchButton">Buscar</button>
+        </div>
+    </header> 
+        
+  
+    <div id="shows-container" class="grid-container"></div>
+    
+
+
+    <div id="movieModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <div id="modal-details"></div>
+                
+        </div>
+    </div>
+
+    <script src="js/functions.js"></script>
+</body>
+</html>

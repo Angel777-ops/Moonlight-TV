@@ -1,0 +1,364 @@
+$primary-color: #3c948b;
+$bg-color: #110031;
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: $bg-color;
+  padding: 0px;
+  margin: 0;
+}
+header {
+    background-color: #01001d;
+    color: white;
+    padding: 10px 0;
+    padding-left: 90px;
+    text-align: start;
+    margin: 0px;
+    display: flex;
+    align-items: center;
+     position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.inicio{
+    margin-left: 50px;
+    margin-right: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.1s ease;
+     &:hover{
+        
+    
+        transform: scale(1.2);
+        color: #3448ff;  
+                        
+    }
+   
+}
+.generos{
+    margin-left: 50px;
+    margin-right: 20px;
+    font-weight: 700;
+    cursor: pointer;
+     transition: all 0.1s ease;
+     &:hover{
+        
+    
+        transform: scale(1.2);
+        color: #3448ff;
+                        
+    }
+}
+
+#showSearch{
+padding: 15px;
+width: 200px;
+margin-right: 10px;
+border-radius: 25px;
+border: 1px solid #ddd;
+background-color: #0300556e;
+font-weight: 700;
+
+color: white;
+}
+
+#searchButton{
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    font-weight: 700;
+    color: white;
+}
+
+.searchContainer{
+    margin-left: 700px;
+   
+
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+
+.show-card {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: transform 0.1s;
+  cursor: pointer;
+  &:hover {
+    transform: translateY(-10px);
+    
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+
+  .info {
+    padding: 10px;
+   
+    h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: $primary-color;
+      font-weight: 800;
+    }
+    p {
+      font-size: 0.9rem;
+      color: #ffffff;
+        background: rgb(65, 70, 110);
+        border-radius: 15px;
+        padding: 10px;
+        font-weight: 700;
+    }
+  }
+}
+
+.dropdown {
+  
+  cursor: pointer;
+}
+
+//______________________Modal de los filtros de generos de peliculas
+
+/* La ventana con los géneros (oculta al inicio) */
+.dropdown-content {
+  display: none; 
+  position: absolute;
+  background-color: #070044;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  padding: 12px;
+  z-index: 1;
+  border-radius: 8px;
+}
+
+/* Al pasar el cursor sobre .dropdown, mostramos .dropdown-content */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Estilo simple para la lista */
+.dropdown-content ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  
+}
+
+.dropdown-content li:hover {
+  color: #007bff; /* Color que cambia al señalar un género */
+}
+.dropdown-content li {
+  padding: 20px 0;
+  border-bottom: 1px solid #ddd;
+  font-weight: 700;
+  color: white;
+}
+//___________________________________________________________________________________________
+
+
+//______________________Modal para mostrar informacion de las peliculas____________________________
+
+
+.modal {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.8);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 20px;
+    width: 70%;
+    max-width: 600px;
+    border-radius: 10px;
+    position: relative;
+    color: #333;
+}
+
+.modal-image {
+  padding-left: 33%;
+}
+
+.close-button {
+    position: absolute;
+    right: 20px; top: 10px;
+    font-size: 28px;
+    cursor: pointer;
+}
+//___________________________________________________________________________________________
+
+
+
+// Media Query para pantallas más grandes
+
+
+/* --- Ajustes Responsivos --- */
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column; // Apila los elementos verticalmente
+    padding-left: 0;
+    text-align: center;
+    padding-bottom: 20px;
+  }
+
+  .searchContainer {
+    margin-left: 0; // Eliminamos el margen de 700px
+    margin-top: 15px;
+    width: 90%;
+    display: flex;
+    justify-content: center;
+  }
+
+  #showSearch {
+    width: 60%; // El buscador ocupa más espacio en móvil
+  }
+
+  .inicio, .generos {
+    margin: 10px 15px; // Espaciado más equilibrado
+  }
+
+  .grid-container {
+    padding: 15px;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); // Tarjetas más pequeñas para móviles
+    gap: 10px;
+  }
+
+  .modal-content {
+    width: 90%; // El modal ocupa casi toda la pantalla
+    margin: 20% auto;
+    padding: 15px;
+  }
+}
+
+// Para celulares muy pequeños
+@media (max-width: 480px) {
+  .grid-container {
+    grid-template-columns: 1fr 1fr; // Forzamos 2 columnas exactas
+  }
+  
+  header {
+    font-size: 0.9rem;
+  }
+
+  .modal-content {
+    width: 90%; // El modal ocupa casi toda la pantalla
+   
+    padding-left: 0;
+    
+  }
+
+  .modal-image {
+  padding-left: 19%;
+}
+}
+
+
+
+/* --- Optimización específica para iPhone SE / Celulares Pequeños --- */
+
+@media (max-width: 375px) {
+  .modal {
+    padding: 10px; // Espacio mínimo alrededor del modal
+    display: flex;
+    align-items: center; // Centra verticalmente si el contenido es corto
+    justify-content: center;
+  }
+
+  .modal-content {
+    width: 95%;      // Casi todo el ancho de la pantalla
+    margin: 0 auto;  // Quitamos el margen superior del 5%
+    padding: 15px;
+    max-height: 90vh; // No permite que el modal sea más alto que la pantalla
+    overflow-y: auto; // Permite scroll interno si la descripción es larga
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+
+    /* Ajuste de tipografía interna */
+    h2 {
+      font-size: 1.3rem;
+      margin-right: 30px; // Espacio para que el título no choque con la 'X'
+      line-height: 1.2;
+    }
+
+    p {
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+
+    img {
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+  }
+
+  .close-button {
+    top: 5px;
+    right: 15px;
+    font-size: 32px; // Más grande para facilitar el toque (Touch Target)
+    color: #333;
+    background: rgba(255,255,255,0.8); // Fondo sutil para que siempre sea visible
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+  }
+}
+
+
+
+/* --- Ajustes para Tablets --- */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  header {
+    padding-left: 30px; // Reducimos el padding lateral excesivo
+    justify-content: space-between; // Distribuimos los elementos
+  }
+
+  .searchContainer {
+    margin-left: 0; // Eliminamos el margen fijo
+    margin-right: 30px;
+    flex-grow: 1; // Permite que el contenedor crezca
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  #showSearch {
+    width: 180px; // Un poco más corto para que quepa todo en una línea
+  }
+
+  .inicio, .generos {
+    margin-left: 25px; // Espacio reducido entre links
+    margin-right: 10px;
+  }
+
+  .grid-container {
+    padding: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); // 3 o 4 columnas dependiendo del ancho
+    gap: 15px;
+  }
+
+  .modal-content {
+    width: 80%; // Un poco más ancho que en escritorio
+    max-width: none; 
+  }
+}
